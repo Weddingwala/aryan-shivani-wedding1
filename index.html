@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#4b101b">
+<title>Aryan & Shivani | Wedding Invitation</title>
+<style>
+:root{--wine:#4b101b;--wine2:#6b1b2b;--gold:#d7b56d;--cream:#fff8e9;--ink:#38252a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+button,a{font:inherit}.hero{min-height:100svh;background:radial-gradient(ellipse at 50% 20%,#7d2939 0,#4b101b 55%,#260810 100%);color:var(--cream);display:grid;place-items:center;text-align:center;padding:28px 18px;position:relative;overflow:hidden}
+.hero:before,.hero:after{content:"";position:absolute;inset:18px;border:1px solid #d7b56d88;pointer-events:none}.hero:after{inset:26px;border:1px solid #d7b56d33}
+.om{color:var(--gold);font-size:2rem}.eyebrow{letter-spacing:.24em;text-transform:uppercase;font: .72rem Arial,sans-serif;color:#e8cc91}.names{font-size:clamp(2.8rem,9vw,5.5rem);line-height:1.05;color:#f4dfad;margin:18px 0}.amp{font-style:italic;color:#fff2d5}.hero p{max-width:620px;line-height:1.7;margin:10px auto}.seal{border:1px solid var(--gold);color:var(--gold);background:#6b1b2b;border-radius:50%;width:112px;height:112px;display:grid;place-items:center;margin:24px auto;box-shadow:0 0 0 7px #d7b56d22;cursor:pointer;transition:.5s}.seal:hover{transform:rotate(-12deg) scale(1.05)}.seal span{font-size:2.2rem}.openhint{font: .75rem Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#f0dcae}
+#invitation{display:none}.show #invitation{display:block;animation:rise .9s ease both}@keyframes rise{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}
+section{padding:62px 18px;max-width:1050px;margin:auto}.intro{text-align:center}.kicker{color:#9b6b32;letter-spacing:.2em;text-transform:uppercase;font: .7rem Arial,sans-serif}.section-title{font-size:clamp(2rem,5vw,3.1rem);color:var(--wine);font-weight:normal;margin:12px 0 18px;text-align:center}.blessing{font-size:1.15rem;line-height:1.9;color:#815b31}.divider{width:100px;height:1px;background:var(--gold);margin:24px auto}
+.countdown{background:var(--wine);color:var(--cream);text-align:center;padding:34px 16px}.countdown h2{font-weight:normal;color:#f2d99e}.clock{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.unit{min-width:68px;padding:12px 8px;border:1px solid #d7b56d77;border-radius:8px}.unit b{display:block;font-size:1.8rem;color:#f4d99c}.unit small{font: .65rem Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.events{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:16px}.event{background:#fffdf7;border:1px solid #dfc995;border-radius:14px;padding:24px;box-shadow:0 8px 24px #4b101b0b;opacity:0;transform:translateY(18px);transition:.7s}.event.visible{opacity:1;transform:none}.event .symbol{font-size:1.7rem}.event h3{font-size:1.45rem;color:var(--wine);font-weight:normal;margin:10px 0}.event p{line-height:1.65;margin:6px 0}.event .date{font: .75rem Arial,sans-serif;color:#966b34;letter-spacing:.1em;text-transform:uppercase}.map{display:inline-block;margin-top:12px;color:var(--wine);text-decoration:none;border-bottom:1px solid var(--gold);font: .8rem Arial,sans-serif}
+.journey{background:#f4ead5;border-top:1px solid #e4d1a7;border-bottom:1px solid #e4d1a7;text-align:center}.route{display:flex;justify-content:center;align-items:center;gap:18px;flex-wrap:wrap;color:var(--wine);font-size:1.1rem}.arrow{color:#a87938;font-size:1.8rem}
+.closing{text-align:center;background:var(--wine);color:var(--cream);max-width:none;padding:65px 20px}.closing h2{color:#f1d69b;font-weight:normal;font-size:2.2rem}.closing p{line-height:1.8}.music{position:fixed;right:14px;bottom:14px;z-index:5;background:var(--wine);color:#f4d99c;border:1px solid var(--gold);border-radius:30px;padding:12px 16px;box-shadow:0 4px 18px #0002;cursor:pointer;font: .78rem Arial,sans-serif}
+footer{text-align:center;padding:18px;color:#8d7352;font: .72rem Arial,sans-serif}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto;animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero" id="cover">
+  <div>
+    <div class="om">ॐ</div>
+    <div class="eyebrow">With the blessings of the Almighty</div>
+    <div class="names">Aryan <span class="amp">&</span><br>Shivani</div>
+    <p>Two hearts, two families, and a lifetime of togetherness.<br>Request the honour of your gracious presence at their wedding celebrations.</p>
+    <button class="seal" id="openInvite" aria-label="Open wedding invitation"><span>श्री</span></button>
+    <div class="openhint">Tap the golden seal to open your invitation</div>
+  </div>
+</header>
+<main id="invitation">
+<section class="intro">
+  <div class="kicker">शुभ विवाह • Wedding Invitation</div>
+  <h1 class="section-title">A Celebration of Love</h1>
+  <div class="blessing">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥</div>
+  <div class="divider"></div>
+  <p>With joy in our hearts, the <strong>Singh Family</strong> warmly invites you to bless</p>
+  <h2 class="section-title">Aryan Singh & Shivani Singh</h2>
+  <p>as they begin their beautiful journey together.</p>
+</section>
+<div class="countdown">
+  <div class="kicker">The wedding celebration begins</div>
+  <h2>Countdown to Shubh Vivah</h2>
+  <div class="clock" id="clock">
+    <div class="unit"><b id="days">--</b><small>Days</small></div><div class="unit"><b id="hours">--</b><small>Hours</small></div>
+    <div class="unit"><b id="minutes">--</b><small>Minutes</small></div><div class="unit"><b id="seconds">--</b><small>Seconds</small></div>
+  </div>
+  <p>9 February 2027 • 8:00 PM</p>
+</div>
+<section>
+  <div class="kicker" style="text-align:center">Join us for the celebrations</div>
+  <h2 class="section-title">Wedding Functions</h2>
+  <div class="events">
+    <article class="event"><div class="symbol">🌼</div><div class="date">7 February 2027</div><h3>Haldi</h3><p><strong>7:00 PM</strong><br>Bakhani, Jagatpur, Varanasi</p><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Bakhani%2C%20Jagatpur%2C%20Varanasi">Get directions ↗</a></article>
+    <article class="event"><div class="symbol">🌿</div><div class="date">8 February 2027</div><h3>Mehendi</h3><p><strong>7:00 PM</strong><br>Bakhani, Jagatpur, Varanasi</p><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Bakhani%2C%20Jagatpur%2C%20Varanasi">Get directions ↗</a></article>
+    <article class="event"><div class="symbol">🐎</div><div class="date">9 February 2027</div><h3>Baraat Departure</h3><p><strong>4:00 PM</strong><br>Departing from Bakhani, Jagatpur, Varanasi<br>Destination: Sinki Kala, Prayagraj</p><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Bakhani%2C%20Jagatpur%2C%20Varanasi">View departure location ↗</a></article>
+    <article class="event"><div class="symbol">💍</div><div class="date">9 February 2027</div><h3>Shubh Vivah</h3><p><strong>8:00 PM</strong><br>Sinki Kala, Prayagraj</p><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Sinki%20Kala%2C%20Prayagraj">Get directions ↗</a></article>
+    <article class="event"><div class="symbol">🌅</div><div class="date">10 February 2027</div><h3>Vidai</h3><p><strong>Morning</strong><br>Sinki Kala, Prayagraj</p><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Sinki%20Kala%2C%20Prayagraj">Get directions ↗</a></article>
+    <article class="event"><div class="symbol">🙏</div><div class="date">11 February 2027</div><h3>Aashirwad Goshthi & Bahubhoj</h3><p><strong>5:00 PM onwards</strong><br>Bakhani, Jagatpur, Varanasi</p><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Bakhani%2C%20Jagatpur%2C%20Varanasi">Get directions ↗</a></article>
+  </div>
+</section>
+<section class="journey">
+  <div class="kicker">The wedding procession</div><h2 class="section-title">From Varanasi to Prayagraj</h2>
+  <div class="route"><span>Bakhani, Jagatpur<br>Varanasi</span><span class="arrow">➜</span><span>Sinki Kala<br>Prayagraj</span></div>
+  <p>We look forward to celebrating this special journey with you.</p>
+</section>
+<section class="closing">
+  <div class="om">✦</div><h2>Your Presence Is Our Blessing</h2>
+  <p>With love and warm regards,<br><strong>The Singh Family</strong></p>
+  <p style="color:#e5c98d">शुभ विवाह • 9 February 2027</p>
+  <button class="map" style="background:none;color:#f4d99c;border-color:#d7b56d;cursor:pointer" id="shareBtn">Share this invitation ↗</button>
+</section>
+</main>
+<button class="music" id="musicBtn" style="display:none">♫ Play wedding music</button>
+<audio id="bgMusic" loop preload="none" src="music.mp3"></audio>
+<footer>Made with love for Aryan & Shivani</footer>
+<script>
+const openBtn=document.getElementById('openInvite');
+openBtn.addEventListener('click',()=>{document.body.classList.add('show');document.getElementById('musicBtn').style.display='block';document.getElementById('invitation').scrollIntoView({behavior:'smooth'});});
+const music=document.getElementById('bgMusic'), musicBtn=document.getElementById('musicBtn');
+musicBtn.addEventListener('click',async()=>{try{if(music.paused){await music.play();musicBtn.textContent='♫ Pause wedding music'}else{music.pause();musicBtn.textContent='♫ Play wedding music'}}catch(e){musicBtn.textContent='♫ Add music.mp3 to enable music'}});
+const target=new Date('2027-02-09T20:00:00+05:30').getTime();
+function tick(){let d=Math.max(0,target-Date.now());const vals=[Math.floor(d/86400000),Math.floor(d/3600000)%24,Math.floor(d/60000)%60,Math.floor(d/1000)%60];['days','hours','minutes','seconds'].forEach((id,i)=>document.getElementById(id).textContent=String(vals[i]).padStart(2,'0'))}
+tick();setInterval(tick,1000);
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.12});document.querySelectorAll('.event').forEach(el=>observer.observe(el));
+document.getElementById('shareBtn').addEventListener('click',async()=>{if(navigator.share){try{await navigator.share({title:document.title,text:'You are invited to celebrate Aryan & Shivani’s wedding! ',url:location.href})}catch(e){}}else{try{await navigator.clipboard.writeText(location.href);alert('Invitation link copied!')}catch(e){prompt('Copy this invitation link:',location.href)}}});
+</script>
+</body></html>
