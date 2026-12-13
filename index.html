@@ -16,8 +16,9 @@ section{padding:62px 18px;max-width:1050px;margin:auto}.intro{text-align:center}
 .countdown{background:var(--wine);color:var(--cream);text-align:center;padding:34px 16px}.countdown h2{font-weight:normal;color:#f2d99e}.clock{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.unit{min-width:68px;padding:12px 8px;border:1px solid #d7b56d77;border-radius:8px}.unit b{display:block;font-size:1.8rem;color:#f4d99c}.unit small{font: .65rem Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase}
 .events{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:16px}.event{background:#fffdf7;border:1px solid #dfc995;border-radius:14px;padding:24px;box-shadow:0 8px 24px #4b101b0b;opacity:0;transform:translateY(18px);transition:.7s}.event.visible{opacity:1;transform:none}.event .symbol{font-size:1.7rem}.event h3{font-size:1.45rem;color:var(--wine);font-weight:normal;margin:10px 0}.event p{line-height:1.65;margin:6px 0}.event .date{font: .75rem Arial,sans-serif;color:#966b34;letter-spacing:.1em;text-transform:uppercase}.map{display:inline-block;margin-top:12px;color:var(--wine);text-decoration:none;border-bottom:1px solid var(--gold);font: .8rem Arial,sans-serif}
 .journey{background:#f4ead5;border-top:1px solid #e4d1a7;border-bottom:1px solid #e4d1a7;text-align:center}.route{display:flex;justify-content:center;align-items:center;gap:18px;flex-wrap:wrap;color:var(--wine);font-size:1.1rem}.arrow{color:#a87938;font-size:1.8rem}
-.closing{text-align:center;background:var(--wine);color:var(--cream);max-width:none;padding:65px 20px}.closing h2{color:#f1d69b;font-weight:normal;font-size:2.2rem}.closing p{line-height:1.8}.music{position:fixed;right:14px;bottom:14px;z-index:5;background:var(--wine);color:#f4d99c;border:1px solid var(--gold);border-radius:30px;padding:12px 16px;box-shadow:0 4px 18px #0002;cursor:pointer;font: .78rem Arial,sans-serif}
+.closing{text-align:center;background:var(--wine);color:var(--cream);max-width:none;padding:65px 20px}.closing h2{color:#f1d69b;font-weight:normal;font-size:2.2rem}.closing p{line-height:1.8}.music{display:inline-block;margin:22px auto 0;background:var(--wine);color:#f4d99c;border:1px solid var(--gold);border-radius:30px;padding:11px 16px;box-shadow:0 4px 18px #0002;cursor:pointer;font: .78rem Arial,sans-serif}
 footer{text-align:center;padding:18px;color:#8d7352;font: .72rem Arial,sans-serif}
+@media(max-width:480px){.music{margin-top:18px;padding:10px 14px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto;animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -41,6 +42,7 @@ footer{text-align:center;padding:18px;color:#8d7352;font: .72rem Arial,sans-seri
   <p>With joy in our hearts, the <strong>Singh Family</strong> warmly invites you to bless</p>
   <h2 class="section-title">Aryan Singh & Shivani Singh</h2>
   <p>as they begin their beautiful journey together.</p>
+  <button class="music" id="musicBtn" type="button">♫ Pause music</button>
 </section>
 <div class="countdown">
   <div class="kicker">The wedding celebration begins</div>
@@ -75,14 +77,52 @@ footer{text-align:center;padding:18px;color:#8d7352;font: .72rem Arial,sans-seri
   <button class="map" style="background:none;color:#f4d99c;border-color:#d7b56d;cursor:pointer" id="shareBtn">Share this invitation ↗</button>
 </section>
 </main>
-<button class="music" id="musicBtn" style="display:none">♫ Play wedding music</button>
-<audio id="bgMusic" loop preload="none" src="music.mp3"></audio>
+<audio id="openingMusic" preload="none" src="opening.mp3"></audio>
+<audio id="backgroundMusic" loop preload="none" src="background.mp3"></audio>
 <footer>Made with love for Aryan & Shivani</footer>
 <script>
 const openBtn=document.getElementById('openInvite');
-openBtn.addEventListener('click',()=>{document.body.classList.add('show');document.getElementById('musicBtn').style.display='block';document.getElementById('invitation').scrollIntoView({behavior:'smooth'});});
-const music=document.getElementById('bgMusic'), musicBtn=document.getElementById('musicBtn');
-musicBtn.addEventListener('click',async()=>{try{if(music.paused){await music.play();musicBtn.textContent='♫ Pause wedding music'}else{music.pause();musicBtn.textContent='♫ Play wedding music'}}catch(e){musicBtn.textContent='♫ Add music.mp3 to enable music'}});
+const openingMusic=document.getElementById('openingMusic');
+const backgroundMusic=document.getElementById('backgroundMusic');
+const musicBtn=document.getElementById('musicBtn');
+let activeMusic=openingMusic;
+let musicStarted=false;
+
+async function playActiveMusic(){
+  try{
+    await activeMusic.play();
+    musicStarted=true;
+    musicBtn.textContent='♫ Pause music';
+  }catch(e){
+    musicBtn.textContent='♫ Tap to play music';
+  }
+}
+
+openingMusic.addEventListener('ended',async()=>{
+  activeMusic=backgroundMusic;
+  backgroundMusic.currentTime=0;
+  await playActiveMusic();
+});
+
+openBtn.addEventListener('click',()=>{
+  document.body.classList.add('show');
+  document.getElementById('invitation').scrollIntoView({behavior:'smooth'});
+  activeMusic=openingMusic;
+  playActiveMusic();
+});
+
+musicBtn.addEventListener('click',async()=>{
+  if(!activeMusic.paused){
+    activeMusic.pause();
+    musicBtn.textContent='♫ Play music';
+    return;
+  }
+  if(!musicStarted && activeMusic===openingMusic){
+    await playActiveMusic();
+    return;
+  }
+  await playActiveMusic();
+});
 const target=new Date('2027-02-09T20:00:00+05:30').getTime();
 function tick(){let d=Math.max(0,target-Date.now());const vals=[Math.floor(d/86400000),Math.floor(d/3600000)%24,Math.floor(d/60000)%60,Math.floor(d/1000)%60];['days','hours','minutes','seconds'].forEach((id,i)=>document.getElementById(id).textContent=String(vals[i]).padStart(2,'0'))}
 tick();setInterval(tick,1000);
