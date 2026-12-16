@@ -20,6 +20,32 @@ section{padding:62px 18px;max-width:1050px;margin:auto}.intro{text-align:center}
 footer{text-align:center;padding:18px;color:#8d7352;font: .72rem Arial,sans-serif}
 @media(max-width:480px){.music{margin-top:18px;padding:10px 14px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto;animation:none!important;transition:none!important}}
+
+/* Banaras heritage details */
+.hero:before{
+  background:
+    radial-gradient(circle at 50% 50%, transparent 0 34%, #d7b56d0b 35% 36%, transparent 37%),
+    repeating-conic-gradient(from 0deg at 50% 50%, #d7b56d12 0deg 1deg, transparent 1deg 15deg);
+  -webkit-mask-image:radial-gradient(circle, #000 0 46%, transparent 72%);
+  mask-image:radial-gradient(circle, #000 0 46%, transparent 72%);
+}
+.hero .om{position:relative;display:inline-block;padding:12px 20px;border:1px solid #d7b56d88;border-radius:50%;box-shadow:0 0 0 8px #d7b56d12,0 0 35px #d7b56d22}
+.hero .om:after{content:"";position:absolute;inset:-13px;border:1px solid #d7b56d44;border-radius:50%}
+.heritage-art{max-width:760px;margin:28px auto 8px;padding:8px 12px;color:#a77b3c;opacity:.9}
+.heritage-art svg{display:block;width:100%;height:auto;overflow:visible}
+.heritage-caption{font: .65rem Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#a77b3c;text-align:center;margin-top:5px}
+.lotus-divider{display:flex;align-items:center;justify-content:center;gap:13px;color:#b68a4c;margin:25px auto}
+.lotus-divider:before,.lotus-divider:after{content:"";height:1px;width:min(24vw,115px);background:linear-gradient(90deg,transparent,#d7b56d)}
+.lotus-divider:after{transform:scaleX(-1)}
+.journey .heritage-art{margin-top:12px;margin-bottom:0}
+.music-note{font: .68rem Arial,sans-serif;color:#a98b61;margin:8px 0 0}
+.event{opacity:0;transform:translateY(34px) scale(.985);filter:blur(2px);border-color:#d7bd83;transition:opacity .8s ease,transform .8s cubic-bezier(.2,.75,.25,1),filter .8s ease,box-shadow .8s ease;transition-delay:var(--reveal-delay,0ms)}
+.event.visible{opacity:1;transform:translateY(0) scale(1);filter:blur(0);box-shadow:0 12px 30px #4b101b12,0 0 0 1px #d7b56d24}
+.event.visible:hover{box-shadow:0 16px 34px #4b101b18,0 0 0 1px #c69b51}
+.event .symbol{display:inline-grid;place-items:center;width:46px;height:46px;border:1px solid #e2c98f;border-radius:50%;background:#fff9e9}
+.music{min-width:190px}
+@media(prefers-reduced-motion:reduce){.event{opacity:1;transform:none;filter:none;transition:none}}
+
 </style>
 </head>
 <body>
@@ -39,10 +65,28 @@ footer{text-align:center;padding:18px;color:#8d7352;font: .72rem Arial,sans-seri
   <h1 class="section-title">A Celebration of Love</h1>
   <div class="blessing">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥</div>
   <div class="divider"></div>
+
+  <div class="heritage-art" role="img" aria-label="Antique-gold line illustration inspired by the Ganga ghats and traditional Banaras temple architecture">
+    <svg viewBox="0 0 720 190" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 151H702M40 163c38-9 62 9 100 0s62 9 100 0 62 9 100 0 62 9 100 0 62 9 100 0 62 9 100 0 42 3 62 0" opacity=".55"/>
+      <path d="M72 150V99h35v51M66 99h47l-23-18zM77 81h25M82 73h15M90 58v-7M84 58h12" />
+      <path d="M127 150V112h55v38M121 112h67l-33-22zM139 90v-8h31v8M151 82V70h7v12" />
+      <path d="M197 150V104h52v46M190 104h66l-33-25zM208 79v-8h30v8M222 71V58h7v13" />
+      <path d="M273 150V91h174v59M263 91h194l-97-35zM290 91V77h26v14M326 91V77h26v14M362 91V77h26v14M398 91V77h26v14"/>
+      <path d="M302 77c0-14 10-25 25-25s25 11 25 25M350 77c0-14 10-25 25-25s25 11 25 25M327 52V39M375 52V39M320 39h14M368 39h14"/>
+      <path d="M468 150V109h42v41M462 109h54l-27-19zM480 90v-9h18v9M489 81V68h6v13"/>
+      <path d="M532 150V98h49v52M526 98h61l-30-24zM544 74V62h23v12M555 62V49h6v13"/>
+      <path d="M607 150V115h42v35M601 115h54l-27-19zM620 96V85h15v11M627 85V73h5v12"/>
+      <path d="M34 174c25-8 43 8 68 0s43 8 68 0 43 8 68 0 43 8 68 0 43 8 68 0 43 8 68 0 43 8 68 0 43 8 68 0 43 8 68 0 43 8 68 0" opacity=".7"/>
+      <path d="M347 15c-8 9-8 16 0 23 8-7 8-14 0-23zM347 7v-4M334 27h-5M365 27h-5" opacity=".7"/>
+    </svg>
+    <div class="heritage-caption">काशी की विरासत • The spirit of Banaras</div>
+  </div>
+
   <p>With joy in our hearts, the <strong>Singh Family</strong> warmly invites you to bless</p>
   <h2 class="section-title">Aryan Singh & Shivani Singh</h2>
   <p>as they begin their beautiful journey together.</p>
-  <button class="music" id="musicBtn" type="button">♫ Pause music</button>
+  <button class="music" id="musicBtn" type="button" aria-live="polite">♫ Music starts when you open the invitation</button><p class="music-note">Ganesh mantra first, followed by the looping Mohabbatein instrumental.</p>
 </section>
 <div class="countdown">
   <div class="kicker">The wedding celebration begins</div>
@@ -55,7 +99,7 @@ footer{text-align:center;padding:18px;color:#8d7352;font: .72rem Arial,sans-seri
 </div>
 <section>
   <div class="kicker" style="text-align:center">Join us for the celebrations</div>
-  <h2 class="section-title">Wedding Functions</h2>
+  <h2 class="section-title">Wedding Functions</h2><div class="lotus-divider" aria-hidden="true">❀</div>
   <div class="events">
     <article class="event"><div class="symbol">🌼</div><div class="date">7 February 2027</div><h3>Haldi</h3><p><strong>7:00 PM</strong><br>Bakhani, Jagatpur, Varanasi</p><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Bakhani%2C%20Jagatpur%2C%20Varanasi">Get directions ↗</a></article>
     <article class="event"><div class="symbol">🌿</div><div class="date">8 February 2027</div><h3>Mehendi</h3><p><strong>7:00 PM</strong><br>Bakhani, Jagatpur, Varanasi</p><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Bakhani%2C%20Jagatpur%2C%20Varanasi">Get directions ↗</a></article>
@@ -67,6 +111,15 @@ footer{text-align:center;padding:18px;color:#8d7352;font: .72rem Arial,sans-seri
 </section>
 <section class="journey">
   <div class="kicker">The wedding procession</div><h2 class="section-title">From Varanasi to Prayagraj</h2>
+  
+  <div class="heritage-art" role="img" aria-label="Decorative river waves inspired by the Ganga">
+    <svg viewBox="0 0 720 78" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+      <path d="M12 23c42-17 62 17 104 0s62 17 104 0 62 17 104 0 62 17 104 0 62 17 104 0 62 17 104 0 62 17 104 0"/>
+      <path d="M12 40c42-17 62 17 104 0s62 17 104 0 62 17 104 0 62 17 104 0 62 17 104 0 62 17 104 0 62 17 104 0" opacity=".6"/>
+      <path d="M12 57c42-17 62 17 104 0s62 17 104 0 62 17 104 0 62 17 104 0 62 17 104 0 62 17 104 0 62 17 104 0" opacity=".35"/>
+    </svg>
+  </div>
+
   <div class="route"><span>Bakhani, Jagatpur<br>Varanasi</span><span class="arrow">➜</span><span>Sinki Kala<br>Prayagraj</span></div>
   <p>We look forward to celebrating this special journey with you.</p>
 </section>
@@ -81,52 +134,95 @@ footer{text-align:center;padding:18px;color:#8d7352;font: .72rem Arial,sans-seri
 <audio id="backgroundMusic" loop preload="none" src="background.mp3"></audio>
 <footer>Made with love for Aryan & Shivani</footer>
 <script>
+
 const openBtn=document.getElementById('openInvite');
 const openingMusic=document.getElementById('openingMusic');
 const backgroundMusic=document.getElementById('backgroundMusic');
 const musicBtn=document.getElementById('musicBtn');
 let activeMusic=openingMusic;
 let musicStarted=false;
+let fadeTimer=null;
 
-async function playActiveMusic(){
+openingMusic.volume=1;
+backgroundMusic.volume=0;
+
+function setMusicLabel(label){musicBtn.textContent=label;}
+
+function fadeAudio(audio,from,to,duration,done){
+  if(fadeTimer) clearInterval(fadeTimer);
+  const steps=Math.max(1,Math.round(duration/40));
+  let step=0;
+  audio.volume=from;
+  fadeTimer=setInterval(()=>{
+    step++;
+    audio.volume=Math.max(0,Math.min(1,from+(to-from)*(step/steps)));
+    if(step>=steps){
+      clearInterval(fadeTimer);
+      fadeTimer=null;
+      audio.volume=to;
+      if(done) done();
+    }
+  },40);
+}
+
+async function startBackgroundWithFade(){
+  activeMusic=backgroundMusic;
+  backgroundMusic.currentTime=0;
+  backgroundMusic.volume=0;
   try{
-    await activeMusic.play();
-    musicStarted=true;
-    musicBtn.textContent='♫ Pause music';
+    await backgroundMusic.play();
+    fadeAudio(backgroundMusic,0,1,1800);
+    setMusicLabel('♫ Pause music');
   }catch(e){
-    musicBtn.textContent='♫ Tap to play music';
+    setMusicLabel('♫ Tap to play music');
   }
 }
 
-openingMusic.addEventListener('ended',async()=>{
-  activeMusic=backgroundMusic;
-  backgroundMusic.currentTime=0;
-  await playActiveMusic();
-});
+openingMusic.addEventListener('ended',startBackgroundWithFade);
 
-openBtn.addEventListener('click',()=>{
+openBtn.addEventListener('click',async()=>{
   document.body.classList.add('show');
   document.getElementById('invitation').scrollIntoView({behavior:'smooth'});
+  if(musicStarted) return;
+  musicStarted=true;
   activeMusic=openingMusic;
-  playActiveMusic();
+  openingMusic.volume=1;
+  try{
+    await openingMusic.play();
+    setMusicLabel('♫ Pause music');
+  }catch(e){
+    musicStarted=false;
+    setMusicLabel('♫ Tap to play music');
+  }
 });
 
 musicBtn.addEventListener('click',async()=>{
   if(!activeMusic.paused){
     activeMusic.pause();
-    musicBtn.textContent='♫ Play music';
+    if(fadeTimer){clearInterval(fadeTimer);fadeTimer=null;}
+    setMusicLabel('♫ Play music');
     return;
   }
-  if(!musicStarted && activeMusic===openingMusic){
-    await playActiveMusic();
-    return;
+  try{
+    await activeMusic.play();
+    setMusicLabel('♫ Pause music');
+  }catch(e){
+    setMusicLabel('♫ Tap to play music');
   }
-  await playActiveMusic();
 });
+
 const target=new Date('2027-02-09T20:00:00+05:30').getTime();
 function tick(){let d=Math.max(0,target-Date.now());const vals=[Math.floor(d/86400000),Math.floor(d/3600000)%24,Math.floor(d/60000)%60,Math.floor(d/1000)%60];['days','hours','minutes','seconds'].forEach((id,i)=>document.getElementById(id).textContent=String(vals[i]).padStart(2,'0'))}
 tick();setInterval(tick,1000);
-const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.12});document.querySelectorAll('.event').forEach(el=>observer.observe(el));
+const eventCards=[...document.querySelectorAll('.event')];
+eventCards.forEach((el,i)=>el.style.setProperty('--reveal-delay',`${(i%3)*110}ms`));
+if('IntersectionObserver' in window){
+  const observer=new IntersectionObserver(entries=>entries.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target);}
+  }),{threshold:.14,rootMargin:'0px 0px -35px 0px'});
+  eventCards.forEach(el=>observer.observe(el));
+}else{eventCards.forEach(el=>el.classList.add('visible'));}
+
 document.getElementById('shareBtn').addEventListener('click',async()=>{if(navigator.share){try{await navigator.share({title:document.title,text:'You are invited to celebrate Aryan & Shivani’s wedding! ',url:location.href})}catch(e){}}else{try{await navigator.clipboard.writeText(location.href);alert('Invitation link copied!')}catch(e){prompt('Copy this invitation link:',location.href)}}});
 </script>
 </body></html>
